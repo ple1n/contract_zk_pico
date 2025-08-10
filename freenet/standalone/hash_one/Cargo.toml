@@ -1,0 +1,15 @@
+[package]
+name = "pico-hash-one"
+version = "1.0.0"
+edition = { workspace = true }
+
+[dependencies]
+pico-sdk = { workspace = true }
+p3-field = { workspace = true }
+pico-vm = { workspace = true }
+p3-symmetric = { git = "https://github.com/brevis-network/Plonky3.git", rev = "476cff48" }
+pico-patch-libs = { workspace = true }
+
+[profile.release]
+lto = true
+opt-level = 3

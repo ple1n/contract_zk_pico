@@ -1,0 +1,28 @@
+[workspace]
+resolver = "2"
+members = ["contracts/ping", "app", "types", "lib", "standalone/*"]
+
+[workspace.package]
+edition = "2021"
+
+[workspace.dependencies]
+# freenet-stdlib = { path = "./../../stdlib/rust", features = ["contract"] }
+freenet-stdlib = { version = "0.1.11" }
+freenet-ping-types = { path = "types", default-features = false }
+chrono = { version = "0.4", default-features = false }
+testresult = "0.4"
+pico-vm = { path = "../pico/vm" }
+pico-sdk = { path = "../pico/sdk/sdk" }
+p3-field = { git = "https://github.com/brevis-network/Plonky3.git", rev = "476cff48" }
+pico-patch-libs = { path = "../pico/sdk/patch-libs" }
+
+[profile.dev.package."*"]
+opt-level = 3
+
+[profile.release.package."prover"]
+opt-level = 3
+
+[profile.release]
+lto = true
+opt-level = "s"
+panic = 'abort'
